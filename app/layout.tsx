@@ -1,8 +1,5 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
-import { MdOutlineContactEmergency } from 'react-icons/md'
-import { HiMiniSquaresPlus } from 'react-icons/hi2'
-import { ImHome } from 'react-icons/im'
 
 import './globals.css'
 import FloatingMenu from './components/FloatingMenu'
@@ -32,7 +29,7 @@ export const mayonaise = localFont({
 })
 
 export const moglite = localFont({
-  src: './resources/fonts/moglite.woff2', // Path relative to this file
+  src: './resources/fonts/moglite.otf', // Path relative to this file
   variable: '--font-moglite', // CSS variable name for Tailwind
   display: 'swap', // Improves performance
 })
@@ -56,7 +53,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jhc.variable} ${butler.variable} ${blesh.variable} ${mayonaise.variable} ${resolide.variable} h-full antialiased relative`}
+      className={`${jhc.variable} ${butler.variable} ${blesh.variable} ${mayonaise.variable} ${resolide.variable} ${moglite.variable} h-full antialiased relative`}
     >
       <body className="min-h-full">
         <FloatingMenu />

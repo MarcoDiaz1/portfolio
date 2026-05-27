@@ -26,9 +26,12 @@ const ScreenOne = () => {
               Full Stack
             </p>
             <p className="text-[#ffffffcc] text-[8vw]">DEVELOPER</p>
-            <button className="bg-[crimson] p-[1vw] w-[19vw] rounded-2xl font-butler uppercase cursor-pointer mt-[2vw] text-white hover:bg-[#fca311db] hover:text-black transition-colors duration-300">
+            <a
+              href="#projects-one"
+              className="bg-[crimson] p-[1vw] w-[19vw] rounded-2xl text-center font-butler uppercase cursor-pointer mt-[2vw] text-white hover:bg-[#fca311db] hover:text-black transition-colors duration-300"
+            >
               Learn More
-            </button>
+            </a>
           </div>
 
           <div className="text-[#0c111a] text-[1.2vw] bg-[#fca311db] rounded-tr-2xl p-[3vw] font-butler uppercase">

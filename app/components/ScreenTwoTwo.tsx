@@ -9,7 +9,7 @@ const ScreenTwoTwo = () => {
       title: 'Creative Direction',
       description:
         'Visual identity, motion language and immersive layouts crafted to create memorable digital experiences.',
-      image: '/img/model01.webp',
+      image: '/img/model07.jpg',
       startAsImage: true,
     },
     {
@@ -17,14 +17,14 @@ const ScreenTwoTwo = () => {
       title: 'Interactive Experiences',
       description:
         'Scroll storytelling, cinematic animations and immersive digital motion.',
-      image: '/img/model07.webp',
+      image: '/img/model06.webp',
     },
     {
       id: '03',
       title: 'Frontend Development',
       description:
         'Modern interfaces built with React, Next.js and fluid interactions focused on performance.',
-      image: '/img/model03.webp',
+      image: '/img/model05.webp',
     },
     {
       id: '04',
@@ -38,7 +38,7 @@ const ScreenTwoTwo = () => {
   return (
     <div className="h-screen w-[95vw] flex border-2 border-white border-solid ml-[3.5vw] bg-black">
       <div className="h-screen w-[20%] flex items-center justify-end relative group overflow-hidden">
-        <p className="font-resolide [writing-mode:sideways-lr] text-9xl mr-10 z-10 transition-all duration-700 ">
+        <p className="font-resolide [writing-mode:sideways-lr] text-9xl mr-10 z-10 transition-all duration-700 text-white">
           FULL STACK
         </p>
 
@@ -90,7 +90,7 @@ const ScreenTwoTwo = () => {
               `}
             >
               <div className="h-2/3 w-full border-b-8 border-[crimson] border-dotted flex items-end">
-                <p className="font-mayonaise text-[14vw] leading-none">
+                <p className="font-mayonaise text-[14vw] leading-none text-white/10">
                   {card.id}
                 </p>
               </div>
@@ -119,10 +119,10 @@ const ScreenTwoTwo = () => {
                 src={card.image}
                 alt={card.title}
                 className="
-            absolute inset-0
-            w-full h-full
-            object-cover
-          "
+                  absolute inset-0
+                  w-full h-full
+                  object-cover
+                "
                 width={1200}
                 height={800}
               />
@@ -130,26 +130,26 @@ const ScreenTwoTwo = () => {
               {/* OVERLAY */}
               <div
                 className="
-            absolute inset-0
-            bg-gradient-to-t
-            from-black/90
-            via-black/20
-            to-transparent
-          "
+                  absolute inset-0
+                  bg-gradient-to-t
+                  from-black/90
+                  via-black/20
+                  to-transparent
+                "
               />
 
               {/* BACKGROUND NUMBER */}
               <p
                 className="
-            absolute
-            bottom-[-2vw]
-            left-[-1vw]
-            text-[20vw]
-            leading-none
-            text-white/10
-            font-mayonaise
-            z-10
-          "
+                  absolute
+                  bottom-[-2vw]
+                  left-[-1vw]
+                  text-[20vw]
+                  leading-none
+                  text-white/10
+                  font-mayonaise
+                  z-10
+                "
               >
                 {card.id}
               </p>
@@ -157,34 +157,34 @@ const ScreenTwoTwo = () => {
               {/* CONTENT */}
               <div
                 className="
-            absolute
-            bottom-10
-            right-10
-            z-20
-            flex
-            flex-col
-            items-end
-            text-right
-          "
+                  absolute
+                  bottom-10
+                  right-10
+                  z-20
+                  flex
+                  flex-col
+                  items-end
+                  text-right
+                "
               >
                 <p
                   className="
-              font-resolide
-              text-white
-              text-3xl
-              tracking-wide
-            "
+                    font-resolide
+                    text-white
+                    text-3xl
+                    tracking-wide
+                  "
                 >
                   {card.title}
                 </p>
 
                 <p
                   className="
-              text-white/70
-              mt-4
-              max-w-[280px]
-              leading-relaxed
-            "
+                    text-white/70
+                    mt-4
+                    max-w-[280px]
+                    leading-relaxed
+                  "
                 >
                   {card.description}
                 </p>

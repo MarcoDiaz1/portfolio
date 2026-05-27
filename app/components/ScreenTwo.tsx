@@ -61,9 +61,11 @@ const ScreenTwo = () => {
               height={800}
             />
           </motion.div>
-          <div className="flex flex-col items-start z-40 absolute top-[5%] left-[5%] w-[90%] font-moglite text-amber-300">
-            <p className="text-[5vw]">INTERACTIVE EXPERIENCES</p>
-            <p>
+          <div className="flex flex-col items-start z-40 absolute top-[5%] left-[5%] w-[90%]  text-amber-300">
+            <p className="text-[5vw] font-moglite uppercase">
+              Interactive Experiences
+            </p>
+            <p className="text-[1.5vw] font-moglite mt-4">
               Modern interfaces with fluid animations and immersive
               interactions.
             </p>
@@ -117,9 +119,13 @@ const ScreenTwo = () => {
             <p className="p-4 z-40  absolute top-[5%] left-[5%] font-moglite text-4xl uppercase w-[10vw] text-[crimson]">
               Available for creative frontend projects.
             </p>
-            <button className="absolute rounded-2xl z-50 bottom-4 w-[15vw] p-4 cursor-pointer font-moglite right-4 bg-[crimson] text-amber-300 hover:bg-[crimson] hover:text-amber-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">
+
+            <a
+              href="#contact"
+              className="text-right absolute rounded-2xl z-50 bottom-4 w-[15vw] p-4 cursor-pointer font-moglite right-4 bg-[crimson] text-amber-300 hover:bg-[crimson] hover:text-amber-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
+            >
               Learn More
-            </button>
+            </a>
           </div>
         </div>
       </div>
