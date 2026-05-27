@@ -9,7 +9,7 @@ const ScreenTwoTwo = () => {
       title: 'Creative Direction',
       description:
         'Visual identity, motion language and immersive layouts crafted to create memorable digital experiences.',
-      image: '/img/model01.jpg',
+      image: '/img/model01.webp',
       startAsImage: true,
     },
     {
@@ -17,21 +17,21 @@ const ScreenTwoTwo = () => {
       title: 'Interactive Experiences',
       description:
         'Scroll storytelling, cinematic animations and immersive digital motion.',
-      image: '/img/model07.jpg',
+      image: '/img/model07.webp',
     },
     {
       id: '03',
       title: 'Frontend Development',
       description:
         'Modern interfaces built with React, Next.js and fluid interactions focused on performance.',
-      image: '/img/model03.jpg',
+      image: '/img/model03.webp',
     },
     {
       id: '04',
       title: 'Fullstack Solutions',
       description:
         'Scalable backend architecture, APIs and seamless frontend integration for complete products.',
-      image: '/img/model04.jpg',
+      image: '/img/model04.webp',
     },
   ]
 
@@ -62,32 +62,32 @@ const ScreenTwoTwo = () => {
           <div
             key={card.id}
             className={`
-        group
-        h-screen
-        ${card.startAsImage ? 'w-[35%]' : 'w-[20%] hover:w-[35%]'}
-        transition-[width]
-        duration-700
-        ease-[cubic-bezier(0.22,1,0.36,1)]
-        border-l-2
-        border-white
-        border-solid
-        relative
-        overflow-hidden
-      `}
+              group
+              h-screen
+              ${card.startAsImage ? 'w-[35%]' : 'w-[20%] hover:w-[35%]'}
+              transition-[width]
+              duration-700
+              ease-[cubic-bezier(0.22,1,0.36,1)]
+              border-l-2
+              border-white
+              border-solid
+              relative
+              overflow-hidden
+            `}
           >
             {/* DEFAULT TYPOGRAPHY LAYER */}
             <div
               className={`
-          absolute inset-0 z-20
-          p-[1vw]
-          flex flex-col items-end
-          transition-all duration-500
-          ${
-            card.startAsImage
-              ? 'opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100'
-              : 'group-hover:opacity-0 group-hover:scale-95'
-          }
-        `}
+                absolute inset-0 z-20
+                p-[1vw]
+                flex flex-col items-end
+                transition-all duration-500
+                ${
+                  card.startAsImage
+                    ? 'opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100'
+                    : 'group-hover:opacity-0 group-hover:scale-95'
+                }
+              `}
             >
               <div className="h-2/3 w-full border-b-8 border-[crimson] border-dotted flex items-end">
                 <p className="font-mayonaise text-[14vw] leading-none">
