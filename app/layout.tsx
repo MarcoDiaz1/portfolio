@@ -31,9 +31,15 @@ export const mayonaise = localFont({
   display: 'swap', // Improves performance
 })
 
-export const barcode = localFont({
-  src: './resources/fonts/barcode.woff2', // Path relative to this file
-  variable: '--font-barcode', // CSS variable name for Tailwind
+export const moglite = localFont({
+  src: './resources/fonts/moglite.woff2', // Path relative to this file
+  variable: '--font-moglite', // CSS variable name for Tailwind
+  display: 'swap', // Improves performance
+})
+
+export const resolide = localFont({
+  src: './resources/fonts/resolide.woff2', // Path relative to this file
+  variable: '--font-resolide', // CSS variable name for Tailwind
   display: 'swap', // Improves performance
 })
 
@@ -50,7 +56,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jhc.variable} ${butler.variable} ${blesh.variable} ${mayonaise.variable} ${barcode.variable} h-full antialiased relative`}
+      className={`${jhc.variable} ${butler.variable} ${blesh.variable} ${mayonaise.variable} ${resolide.variable} h-full antialiased relative`}
     >
       <body className="min-h-full">
         <FloatingMenu />

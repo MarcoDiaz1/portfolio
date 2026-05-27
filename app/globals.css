@@ -16,7 +16,7 @@ html {
   --font-butler: var(--font-butler);
   --font-blesh: var(--font-blesh);
   --font-mayonaise: var(--font-mayonaise);
-  --font-barcode: var(--font-barcode);
+  --font-resolide: var(--font-resolide);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -30,6 +30,36 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes phoneOne {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-6deg);
+  }
+
+  50% {
+    transform: translateY(-20px) rotate(-2deg);
+  }
+}
+
+@keyframes phoneTwo {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(6deg);
+  }
+
+  50% {
+    transform: translateY(20px) rotate(2deg);
+  }
+}
+
+.phoneOne {
+  animation: phoneOne 6s ease-in-out infinite alternate;
+}
+
+.phoneTwo {
+  animation: phoneTwo 6s ease-in-out infinite alternate;
 }
 
 @keyframes marquee {
@@ -49,4 +79,42 @@ body {
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.marquee-left {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.marquee-left span {
+  display: inline-block;
+  animation: marqueeLeft 18s linear infinite;
+}
+
+.marquee-right {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.marquee-right span {
+  display: inline-block;
+  animation: marqueeRight 18s linear infinite;
 }

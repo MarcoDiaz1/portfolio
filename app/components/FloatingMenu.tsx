@@ -5,7 +5,7 @@ import { ImHome } from 'react-icons/im'
 import { HiMiniSquaresPlus } from 'react-icons/hi2'
 import { MdOutlineContactEmergency } from 'react-icons/md'
 
-const sections = ['home', 'projects', 'contact']
+const sections = ['home', 'projects-one', 'projects-two', 'contact']
 
 export default function FloatingMenu() {
   const [activeSection, setActiveSection] = useState('home')
@@ -17,13 +17,21 @@ export default function FloatingMenu() {
       if (!el) return null
 
       const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setActiveSection(section)
-          }
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.intersectionRatio >= 0.8) {
+              const id = entry.target.id
+
+              if (id === 'projects-one' || id === 'projects-two') {
+                setActiveSection('projects')
+              } else {
+                setActiveSection(id)
+              }
+            }
+          })
         },
         {
-          threshold: 0.6,
+          threshold: 0.8,
         },
       )
 
@@ -45,19 +53,19 @@ export default function FloatingMenu() {
         href="#home"
         className={`transition-colors duration-300 ${
           activeSection === 'home'
-            ? 'text-[#14213d]'
-            : 'text-black hover:text-[#14213d]'
+            ? 'text-[aliceblue]'
+            : 'text-black hover:text-[aliceblue]'
         }`}
       >
         <ImHome />
       </a>
 
       <a
-        href="#projects"
+        href="#projects-one"
         className={`transition-colors duration-300 ${
           activeSection === 'projects'
-            ? 'text-[#14213d]'
-            : 'text-black hover:text-[#14213d]'
+            ? 'text-[aliceblue]'
+            : 'text-black hover:text-[aliceblue]'
         }`}
       >
         <HiMiniSquaresPlus />
@@ -67,8 +75,8 @@ export default function FloatingMenu() {
         href="#contact"
         className={`transition-colors duration-300 ${
           activeSection === 'contact'
-            ? 'text-[#14213d]'
-            : 'text-black hover:text-[#14213d]'
+            ? 'text-[aliceblue]'
+            : 'text-black hover:text-[aliceblue]'
         }`}
       >
         <MdOutlineContactEmergency />
