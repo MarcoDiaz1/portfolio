@@ -19,7 +19,23 @@ function Dragon() {
 
   const { viewport, mouse } = useThree()
 
-  const isMobile = viewport.width < 8
+  const [screenWidth, setScreenWidth] = useState(0)
+
+  useEffect(() => {
+    const handleResize = () => {
+      setScreenWidth(window.innerWidth)
+    }
+
+    handleResize()
+
+    window.addEventListener('resize', handleResize)
+
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
+  const isMobile = screenWidth < 640
+  const isTablet = screenWidth >= 640 && screenWidth < 1024
+  const isLaptop = screenWidth >= 1024 && screenWidth < 1440
 
   const [hovered, setHovered] = useState(false)
   const [dragonMesh, setDragonMesh] = useState<THREE.Mesh | null>(null)
@@ -77,7 +93,7 @@ function Dragon() {
     // -----------------------------
     // Floating
     // -----------------------------
-    const baseY = isMobile ? -1.2 : 0.2
+    const baseY = isMobile ? -0.3 : 0.2
 
     groupRef.current.position.y =
       baseY + Math.sin(state.clock.elapsedTime) * 0.1
@@ -104,11 +120,42 @@ function Dragon() {
     )
   })
 
+  const dragonConfig = useMemo<{
+    position: [number, number, number]
+    scale: number
+  }>(() => {
+    if (isMobile) {
+      return {
+        position: [0, 3, 3],
+        scale: 0.32,
+      }
+    }
+
+    if (isTablet) {
+      return {
+        position: [0.2, 8, 0.5],
+        scale: 0.55,
+      }
+    }
+
+    if (isLaptop) {
+      return {
+        position: [2, 0.7, 0],
+        scale: 0.72,
+      }
+    }
+
+    return {
+      position: [2.6, 0.4, 0],
+      scale: 0.82,
+    }
+  }, [isMobile, isTablet, isLaptop])
+
   return (
     <group
       ref={groupRef}
-      position={isMobile ? [0, -1, 0] : [2.6, 0.4, 0]}
-      scale={isMobile ? 0.22 : 0.82}
+      position={dragonConfig.position}
+      scale={dragonConfig.scale}
       rotation={[0.2, -0.8, 0.05]}
     >
       {dragonMesh && (

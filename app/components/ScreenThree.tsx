@@ -16,16 +16,25 @@ const ScreenThree = () => {
 
     try {
       setLoading(true)
+
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ name, email, subject, message }),
+        body: JSON.stringify({
+          name,
+          email,
+          subject,
+          message,
+        }),
       })
+
       const data = await res.json()
+
       if (data.success) {
         setSuccess(true)
+
         setName('')
         setEmail('')
         setSubject('')
@@ -41,43 +50,82 @@ const ScreenThree = () => {
   }
 
   return (
-    <section className="relative w-screen h-screen bg-[#08153a] overflow-hidden flex">
+    <section
+      className="
+        relative
+        w-screen
+        min-h-screen
+        bg-[#08153a]
+        overflow-hidden
+        flex
+        flex-col
+        lg:flex-row
+      "
+    >
       {/* LEFT SIDE */}
-      <div className="relative w-[45%] h-full flex items-center justify-center">
-        {/* Glow */}
-        <div className="absolute w-[700px] h-[700px] bg-purple-500/20 blur-3xl rounded-full" />
+      <div
+        className="
+          relative
+          w-full
+          lg:w-[45%]
+          h-[40vh]
+          lg:h-screen
+          flex
+          items-center
+          justify-center
+          overflow-hidden
+        "
+      >
+        {/* GLOW */}
+        <div
+          className="
+            absolute
+            w-[350px]
+            h-[350px]
+            lg:w-[700px]
+            lg:h-[700px]
+            bg-purple-500/20
+            blur-3xl
+            rounded-full
+          "
+        />
 
-        {/* Back phone */}
+        {/* BACK PHONE */}
         <Image
           src="/img/cel01.png"
-          alt=""
+          alt="Phone Mockup"
           width={1200}
           height={1200}
           className="
             absolute
-            w-[70%]
+            w-[55%]
+            lg:w-[70%]
             object-contain
             left-[5%]
-            top-[20%]
-            rotate-[-25deg]
+            top-[15%]
+            lg:top-[20%]
+            rotate-[-20deg]
             opacity-70
             z-10
             phoneOne
           "
         />
 
-        {/* Front phone */}
+        {/* FRONT PHONE */}
         <Image
           src="/img/cel02.png"
-          alt=""
+          alt="Phone Mockup"
           width={1200}
           height={1200}
           className="
             absolute
-            w-[55%]
+            w-[45%]
+            lg:w-[55%]
             object-contain
-            right-[-10%]
-            top-[8%]
+            right-[2%]
+            lg:right-[-10%]
+            top-[5%]
+            lg:top-[8%]
             z-20
             phoneTwo
           "
@@ -85,52 +133,91 @@ const ScreenThree = () => {
       </div>
 
       {/* RIGHT SIDE */}
-      <div className="h-full flex flex-col justify-center px-[5vw] relative z-30 bg-white w-1/2 ml-[5vw] shadow-xl/30 ">
-        <div className="mb-16">
+      <div
+        className="
+          relative
+          z-30
+          w-full
+          lg:w-[55%]
+          md:ml-0
+          bg-white
+          shadow-xl/30
+          px-6
+          lg:px-[5vw]
+          py-16
+          lg:py-0
+          flex
+          flex-col
+          justify-center
+        "
+      >
+        {/* HEADING */}
+        <div className="mb-12 lg:mb-16">
           <h2
             className="
-              text-[6vw]
+              text-[14vw]
+              md:text-[8vw]
+              lg:text-[6vw]
               leading-[0.9]
               uppercase
               font-butler
-              text-black  
+              text-black
               max-w-[700px]
             "
           >
             Design that matters
           </h2>
 
-          <p className="text-black/60 mt-6 text-lg max-w-[500px]">
+          <p
+            className="
+              text-black/60
+              mt-6
+              text-base
+              lg:text-lg
+              max-w-[500px]
+            "
+          >
             Building immersive experiences through motion, interaction and
             modern design systems.
           </p>
         </div>
+
+        {/* SUCCESS */}
         {success ? (
-          <div className="mb-8 p-4 bg-green-100 text-green-800 rounded">
+          <div className="mb-8 p-4 bg-green-100 text-green-800 rounded-xl">
             Message sent successfully!
           </div>
         ) : (
           <form
-            className="flex flex-col gap-8 max-w-[700px]"
+            className="
+              flex
+              flex-col
+              gap-6
+              lg:gap-8
+              max-w-[700px]
+            "
             onSubmit={handleSubmit}
           >
-            {/* Row */}
-            <div className="flex gap-6">
+            {/* ROW */}
+            <div className="flex flex-col lg:flex-row gap-6">
               <input
                 type="text"
                 placeholder="Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="
-                w-1/2
-                bg-white
-                text-black
-                px-6
-                py-5
-                outline-none
-                border-black
-                border-2
-              "
+                  w-full
+                  lg:w-1/2
+                  bg-white
+                  text-black
+                  px-5
+                  py-4
+                  lg:px-6
+                  lg:py-5
+                  outline-none
+                  border-black
+                  border-2
+                "
               />
 
               <input
@@ -139,58 +226,70 @@ const ScreenThree = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="
-                w-1/2
-                bg-white
-                text-black
-                px-6
-                py-5
-                outline-none
-                border-black
-                border-2
-              "
+                  w-full
+                  lg:w-1/2
+                  bg-white
+                  text-black
+                  px-5
+                  py-4
+                  lg:px-6
+                  lg:py-5
+                  outline-none
+                  border-black
+                  border-2
+                "
               />
             </div>
 
+            {/* SUBJECT */}
             <input
               type="text"
               placeholder="Subject"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               className="
-              w-full
-              bg-white
-              text-black
-              px-6
-              py-5
-              outline-none
-              border-black
-              border-2
-            "
+                w-full
+                bg-white
+                text-black
+                px-5
+                py-4
+                lg:px-6
+                lg:py-5
+                outline-none
+                border-black
+                border-2
+              "
             />
 
+            {/* MESSAGE */}
             <textarea
               placeholder="Message"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               rows={6}
               className="
-              w-full
-              bg-white
-              text-black
-              px-6
-              py-5
-              outline-none
-              border-black
-              border-2
-              resize-none
-            "
+                w-full
+                bg-white
+                text-black
+                px-5
+                py-4
+                lg:px-6
+                lg:py-5
+                outline-none
+                border-black
+                border-2
+                resize-none
+              "
             />
 
+            {/* BUTTON */}
             <button
               disabled={loading}
               className="
-                w-fit
-                px-16
+                w-full
+                lg:w-fit
+                px-10
+                lg:px-16
                 py-5
                 bg-[#ffbf47]
                 text-black
